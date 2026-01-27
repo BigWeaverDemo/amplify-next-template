@@ -9,7 +9,12 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@auth0/auth0-react": "^2.2.4",
     "@aws-amplify/ui-react": "^6.5.5",
+    "@azure/msal-browser": "^3.27.0",
+    "@azure/msal-react": "^2.1.1",
+    "@okta/okta-auth-js": "^7.8.1",
+    "@okta/okta-react": "^6.9.0",
     "aws-amplify": "^6.6.6",
     "next": "14.2.10",
     "react": "^18",
