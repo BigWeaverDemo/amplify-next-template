@@ -10,6 +10,7 @@ const config: Config = {
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
   moduleNameMapper: {
     "^@/amplify_outputs\\.json$": "<rootDir>/__mocks__/mock_amplify_outputs.json",
+    "^.*/amplify_outputs\\.json$": "<rootDir>/__mocks__/mock_amplify_outputs.json",
   },
 };
 
