@@ -1,0 +1,24 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Write unit tests for the two React components (page.tsx and layout.tsx) and verify all tests pass.",
+  "status": "in_progress",
+  "steps": [
+    "Create __tests__/app/page.test.tsx to test the App component from app/page.tsx. This component is a 'use client' component that: (1) calls Amplify.configure() at module level, (2) creates an Amplify Data client with generateClient(), (3) has a listTodos function that subscribes to Todo.observeQuery(), (4) has a createTodo function that calls Todo.create() with window.prompt(), (5) renders an h1 'My todos', a '+ new' button, a list of todos, and a success message with a link. Tests must mock: 'aws-amplify' (Amplify.configure), 'aws-amplify/data' (generateClient), and '@/amplify_outputs.json'. Mock generateClient to return a client object with models.Todo.observeQuery() returning a subscribe function and models.Todo.create(). Test cases: (a) renders heading 'My todos', (b) renders '+ new' button, (c) renders the success message text, (d) renders the 'Review next steps' link with correct href, (e) displays todos when observeQuery emits data - trigger the subscribe callback with mock todo items and verify they appear in the list, (f) clicking '+ new' button calls window.prompt and then Todo.create with the prompt result.",
+    "Create __tests__/app/layout.test.tsx to test the RootLayout component from app/layout.tsx. This is a server component that renders an html element with lang='en' and a body with children. Tests must mock 'next/font/google' since Inter font won't work in test environment. Test cases: (a) renders children passed to it, (b) renders html element with lang='en' attribute, (c) renders body element.",
+    "Run 'npm test' and ensure all tests pass with no failures.",
+    "Run 'npm test -- --coverage' to verify coverage reporting works."
+  ],
+  "acceptance_criteria": [
+    "All tests in __tests__/app/page.test.tsx pass",
+    "All tests in __tests__/app/layout.test.tsx pass",
+    "Tests properly mock AWS Amplify modules (no real AWS calls made)",
+    "Tests properly mock the amplify_outputs.json import",
+    "Running 'npm test' exits with code 0 and all tests green",
+    "At least 5 test cases exist across both test files covering rendering, user interaction, and data flow"
+  ],
+  "verification": [
+    "cd /projects/sandbox/amplify-next-template && npm test"
+  ],
+  "findings": ""
+}
