@@ -12,6 +12,7 @@ const config: Config = {
     "^.+\\.module\\.(css|sass|scss)$": "identity-obj-proxy",
     "^.+\\.(css|sass|scss)$": "<rootDir>/__mocks__/styleMock.js",
     "^@/amplify_outputs.json$": "<rootDir>/__mocks__/mock_amplify_outputs.json",
+    "(.*)amplify_outputs.json$": "<rootDir>/__mocks__/mock_amplify_outputs.json",
     "^@/(.*)$": "<rootDir>/$1",
   },
 };
